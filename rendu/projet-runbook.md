@@ -1,0 +1,44 @@
+# Runbook d'astreinte — OréadeTrack
+
+VIP du site : 192.168.56.100 · Serveurs : n1 (.11), n2 (.12) · Supervision : adm (.10)
+Les commandes pcs se lancent en root sur n1. Toujours noter l'heure avant d'agir.
+
+## Alerte : la VIP ne répond plus — sévérité Désastre
+Ce que ça veut dire : le site ne répond plus aux clients.
+Impact client probable : service coupé.
+Premières vérifications :
+1. `curl -s http://192.168.56.100/health` (depuis adm) = `ok`
+2. `pcs status` = 2 nœuds Online, groupe Started
+3. `ip -4 addr show enp0s8` (nœud actif) = la VIP est présente
+Actions autorisées : `pcs resource enable oreade_web` ou `pcs resource cleanup oreade_web`.
+À ne pas faire : redémarrer une VM, lancer nginx à la main.
+
+## Alerte : cluster dégradé - sévérité Moyenne
+Ce que ça veut dire : un serveur a quitté le cluster, le service n'a plus de secours.
+Impact client probable : aucun pour l'instant.
+Premières vérifications :
+1. `pcs status` = `Online: [ n1 n2 ]`
+2. `ping -c2 n1` et `ping -c2 n2` (depuis adm) = les deux répondent
+3. `systemctl status corosync pacemaker` (nœud absent) = active
+Actions autorisées : `pcs node unstandby <nœud>`, `pcs cluster start` sur le nœud absent.
+À pas faire : déplacer le service, détruire le cluster.
+
+## Alerte : nombre de porteurs de la VIP différent de 1 - sévérité Haute
+Ce que ça veut dire : aucun serveur ne porte la VIP, ou les deux la portent (split-brain).
+Impact client probable : service coupé ou données incohérentes.
+Premières vérifications :
+1. `zabbix_get -s 192.168.56.11 -k cluster.vip.local` puis `.12` → un 1 et un 0
+2. `pcs status` sur n1 ET n2 = les deux voient le même état
+3. `nft list ruleset` sur n1 ET n2 = aucune règle de blocage
+Actions autorisées : aucune ; relever les sorties avec l'heure.
+À ne surtout pas faire : redémarrer un nœud, supprimer la VIP à la main.
+
+## Alerte : bascule de la VIP détectée - sévérité Avertissement
+Ce que ça veut dire : le service a changé de serveur.
+Impact client probable : aucun
+Premières vérifications :
+1. Une maintenance était-elle prévue ?
+2. `pcs status` = 2 nœuds Online
+3. `pcs resource failcount show` = « No failcounts »
+Actions autorisées : fermer le problème dans Zabbix avec un commentaire.
+À ne surtout pas faire : remettre le service sur l'ancien serveur sans raison.
