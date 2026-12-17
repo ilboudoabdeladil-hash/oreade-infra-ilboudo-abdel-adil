@@ -1,0 +1,10 @@
+== zabbix_get depuis adm (4 sorties)
+-- 192.168.56.11 cluster.nodes.online : 2
+-- 192.168.56.11 cluster.vip.local    : 0
+-- 192.168.56.12 cluster.nodes.online : 2
+-- 192.168.56.12 cluster.vip.local    : 1
+
+== Idempotence (second passage de site.yml)
+n1                         : ok=19   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=19   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
