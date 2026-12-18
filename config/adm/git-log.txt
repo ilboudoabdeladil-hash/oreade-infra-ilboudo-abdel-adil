@@ -1,4 +1,8 @@
 $ git log --oneline
+1b9c2c8 ORE-2043 : fiche derive de configuration
+4f7b6e0 ORE-2042 : fiche split-brain, chronologie, sonde
+ec8592e ORE-2041 : fiche d'incident et runbook
+e085150 Rendu projet J4-J5 : ilboudo-abdel-adil
 11d86e8 Rendu projet J4-J5 : ilboudo-adil
 24be994 Role monitoring : agent Zabbix 2, sudoers limite, cles cluster.nodes.online et cluster.vip.local
 f005e21 OreadeTrack 1.1 - rolling update (garde-fou standby ajoute)
