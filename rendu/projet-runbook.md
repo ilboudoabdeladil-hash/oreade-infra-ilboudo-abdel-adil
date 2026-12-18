@@ -42,3 +42,9 @@ Premières vérifications :
 3. `pcs resource failcount show` = « No failcounts »
 Actions autorisées : fermer le problème dans Zabbix avec un commentaire.
 À ne surtout pas faire : remettre le service sur l'ancien serveur sans raison.
+
+## Ajout après ORE-2041
+Si un client signale une erreur alors que tout est vert :
+1. `curl -s -o /dev/null -w '%{http_code}' http://192.168.56.100/` (page d'accueil, pas /health) → 200
+2. Sur le nœud actif : `tail /var/log/nginx/error.log` → la cause exacte de l'erreur
+3. `ansible-playbook site.yml --check --diff --limit <nœud>` → aucun écart avec le code
