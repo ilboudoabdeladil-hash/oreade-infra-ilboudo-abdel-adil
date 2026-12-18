@@ -48,3 +48,9 @@ Si un client signale une erreur alors que tout est vert :
 1. `curl -s -o /dev/null -w '%{http_code}' http://192.168.56.100/` (page d'accueil, pas /health) → 200
 2. Sur le nœud actif : `tail /var/log/nginx/error.log` → la cause exacte de l'erreur
 3. `ansible-playbook site.yml --check --diff --limit <nœud>` → aucun écart avec le code
+
+## Ajout après ORE-2042 (split-brain)
+- Comparer « pcs status » sur n1 ET n2 : deux DC différents, chacun voyant l'autre OFFLINE = split-brain.
+- « tcpdump -ni enp0s8 udp port 5405 » : le trafic Corosync doit passer dans les deux sens.
+- Rétablir dans l'ordre : 1) un seul porteur (pcs node standby, ou pcs cluster stop --force sur le nœud
+  fautif), 2) supprimer la cause, 3) réintégrer le nœud, 4) vérifier les données déposées des deux côtés.

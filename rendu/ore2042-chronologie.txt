@@ -1,0 +1,7 @@
+11:16:41 Etat initial : service OK, VIP sur n1
+ORE-2042 injecte a 11:17:05
+11:17:56 Constat client
+11:21:09 Split-brain constate : n1 et n2 portent la VIP, chacun voit l'autre OFFLINE
+11:28:02 Cause identifiee : regles nft sur n2 bloquant UDP 5405 avec n1
+11:30:39 Verification apres retablissement
+11:35:46 Fin de l'incident : un seul porteur de la VIP (n2), cluster reunifie
