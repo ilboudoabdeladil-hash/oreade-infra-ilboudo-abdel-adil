@@ -3,7 +3,7 @@ Cluster name: oreade-ha
 Cluster Summary:
   * Stack: corosync (Pacemaker is running)
   * Current DC: n1 (1) (version 3.0.0-3.0.0) - partition with quorum
-  * Last updated: Fri Dec 18 00:16:33 2026 on n1
+  * Last updated: Fri Dec 18 01:01:05 2026 on n1
   * Last change:  Thu Dec 17 22:15:29 2026 by root via root on n1
   * 2 nodes configured
   * 2 resource instances configured

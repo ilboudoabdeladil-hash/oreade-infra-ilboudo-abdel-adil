@@ -1,4 +1,5 @@
 $ git log --oneline
+11d86e8 Rendu projet J4-J5 : ilboudo-adil
 24be994 Role monitoring : agent Zabbix 2, sudoers limite, cles cluster.nodes.online et cluster.vip.local
 f005e21 OreadeTrack 1.1 - rolling update (garde-fou standby ajoute)
 e8e0dd7 Role web Oreade - etat de reference v1.0
